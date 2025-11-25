@@ -1,0 +1,27 @@
+{
+  "dependencies": {
+    "@getbrevo/brevo": "^3.0.1",
+    "@paypal/paypal-server-sdk": "^2.0.0",
+    "@prisma/client": "^6.19.0",
+    "bcryptjs": "^3.0.3",
+    "cors": "^2.8.5",
+    "dotenv": "^17.2.3",
+    "express": "^5.1.0",
+    "helmet": "^8.1.0"
+  },
+  "devDependencies": {
+    "morgan": "^1.10.1",
+    "nodemon": "^3.1.11",
+    "prisma": "^6.19.0"
+  },
+  "scripts": {
+    "start": "prisma db push && node server.js && prisma generate && npm run seed",
+    "dev": "nodemon server.js",
+    "build": "prisma generate",
+    "seed": "node informacionDefaultDB.js",
+    "deploy": "prisma generate && npm run seed"
+  },
+  "prisma": {
+    "seed": "node informacionDefaultDB.js"
+  }
+}
